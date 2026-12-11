@@ -13,15 +13,15 @@ jobs:
     runs-on: ubuntu-latest
     name: Run build with anomalies
     steps:
-     - name: Setup PSE
-       run: |
-        set -euo pipefail
-    
-        curl -sSf -H "x-api-key: ${IR_TOKEN}" \
-          "https://app.dev.invisirisk.com/ingestionapi/v1/pse/bootstrap" \
-          | bash > /tmp/pse-bootstrap.log 2>&1
-    
-        echo "PSE bootstrap completed"
+      - name: Setup PSE
+        run: |
+          set -euo pipefail
+
+          curl -sSf -H "x-api-key: ${IR_TOKEN}" \
+            "https://app.dev.invisirisk.com/ingestionapi/v1/pse/bootstrap" \
+            | bash > /tmp/pse-bootstrap.log 2>&1
+
+          echo "PSE bootstrap completed"
 
       # - uses: actions/checkout@v4
 
