@@ -5,8 +5,10 @@ on:
 
 permissions:
   checks: write
+  actions: read
   contents: write
   packages: read
+  id-token: write
 
 jobs:
   python-application-build:
@@ -19,6 +21,11 @@ jobs:
       PIP_RETRIES: "0"
 
     steps:
+      # ============= InvisiRisk Setup =============
+      - name: Setup PSE
+        uses: invisirisk/pse-action@latest
+      # ============= InvisiRisk Setup End =============
+
       # ==========================================
       # PSE SETUP
       # ==========================================
