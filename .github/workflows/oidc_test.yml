@@ -4,8 +4,10 @@ on:
   workflow_dispatch: 
  
 permissions:
-  id-token: write
+  checks: write
+  actions: read
   contents: read
+  id-token: write
   
 jobs:
   test:
@@ -13,17 +15,21 @@ jobs:
     name: Build Angular Project and Run PSE
     
     steps:
-       - name: Exchange GitHub OIDC for InvisiRisk API key
-         run: |
-             OIDC_TOKEN="$(curl -sS \
-               -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
-               "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=invisirisk-oidc-validator" \
-               | jq -r '.value')"
+      # ============= InvisiRisk Setup =============
+      - name: Setup PSE
+        uses: invisirisk/pse-action@latest
+      # ============= InvisiRisk Setup End =============
+      - name: Exchange GitHub OIDC for InvisiRisk API key
+        run: |
+            OIDC_TOKEN="$(curl -sS \
+              -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+              "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=invisirisk-oidc-validator" \
+              | jq -r '.value')"
 
-             echo "asdasd" $OIDC_TOKEN
+            echo "asdasd" $OIDC_TOKEN
         
-             curl -X POST "https://app.dev.invisirisk.com/oidc/exchange" \
-               -H "Content-Type: application/json" \
-               -d "{
-                 \"oidc_token\": \"$OIDC_TOKEN\"
-               }"
+            curl -X POST "https://app.dev.invisirisk.com/oidc/exchange" \
+              -H "Content-Type: application/json" \
+              -d "{
+                \"oidc_token\": \"$OIDC_TOKEN\"
+              }"
